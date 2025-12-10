@@ -1,0 +1,6 @@
+{
+  "java.project.sourcePaths": [".", "model"],
+  "java.project.referencedLibraries": [
+    "lib/javafx-sdk-21.0.9/lib/*"
+  ]
+}

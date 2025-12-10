@@ -1,0 +1,48 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.scene.layout.*?>
+<?import javafx.scene.control.*?>
+<?import javafx.scene.text.*?>
+<?import javafx.geometry.Insets?>
+
+<BorderPane xmlns="http://javafx.com/javafx/8" 
+            xmlns:fx="http://javafx.com/fxml/1"
+            fx:controller="client.controller.MainMenuController"
+            style="-fx-background-color: #1c1c1c; padding: 40;">
+
+    <top>
+        <HBox prefWidth="Infinity" alignment="CENTER">
+            <TextArea fx:id="asciiTitle"
+            prefWidth="800"
+            editable="false"
+            focusTraversable="false"
+            wrapText="false"
+            style="
+                -fx-font-family: 'Consolas';
+                -fx-font-size: 14;
+                -fx-text-fill: #ffffff;
+                -fx-control-inner-background: #1c1c1c;
+                -fx-background-color: #1c1c1c;
+                -fx-border-color: transparent;
+            ">
+
+            <HBox.margin>
+                <Insets top="100" bottom="0" left="0" right="0"/> 
+            </HBox.margin>
+
+            </TextArea>
+        </HBox>
+    </top>
+
+    <left>
+        <VBox spacing="10" style="-fx-padding: 40;">
+            <Label fx:id="menuPlay" text="1 - Play Game"
+                   style="-fx-text-fill: #ffffff; -fx-font-family: 'Consolas'; -fx-font-size: 14;"/>
+            <Label fx:id="menuAbout" text="2 - About"
+                   style="-fx-text-fill: #ffffff; -fx-font-family: 'Consolas'; -fx-font-size: 14;"/>
+            <Label fx:id="menuExit" text="X - Exit"
+                   style="-fx-text-fill: #ffffff; -fx-font-family: 'Consolas'; -fx-font-size: 14;"/>
+        </VBox>
+    </left>
+
+</BorderPane>

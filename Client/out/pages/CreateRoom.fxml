@@ -1,0 +1,72 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.scene.layout.*?>
+<?import javafx.scene.control.*?>
+<?import javafx.scene.text.*?>
+<?import javafx.geometry.Insets?>
+
+<BorderPane xmlns="http://javafx.com/javafx/8"
+            xmlns:fx="http://javafx.com/fxml/1"
+            fx:controller="client.controller.CreateRoomController"
+            style="-fx-background-color: #1c1c1c; padding: 40;">
+
+    <center>
+        <VBox alignment="CENTER" spacing="20">
+            
+            <Label fx:id="asciiCreateRoom"
+                   style="
+                        -fx-font-family: 'Consolas', 'Monospaced'; 
+                        -fx-font-size: 12px; 
+                        -fx-text-fill: #ffffff; 
+                        -fx-font-weight: bold;
+                   "
+                   textAlignment="LEFT" 
+                   wrapText="true" />
+
+            <Label text="ENTER ROOM NAME"
+                   style="-fx-text-fill: #ffffff; -fx-font-family: 'Consolas'; -fx-font-size: 14;"/>
+
+            <TextField fx:id="roomNameField"
+                       maxWidth="300"
+                       alignment="CENTER"
+                       promptText="TYPE ROOM NAME HERE..."
+                       style="
+                            -fx-background-color: #000000;
+                            -fx-text-fill: #00ff41;
+                            -fx-border-color: #00ff41;
+                            -fx-border-width: 1;
+                            -fx-font-family: 'Consolas';
+                            -fx-font-size: 16;
+                       "/>
+
+            <Button text="[ CREATE ]"
+                    onAction="#handleCreateRoom"
+                    style="
+                        -fx-background-color: transparent;
+                        -fx-text-fill: #ffffff;
+                        -fx-border-color: #ffffff;
+                        -fx-font-family: 'Consolas';
+                        -fx-cursor: hand;
+                        -fx-font-size: 14;
+                    "/>
+
+            <Label fx:id="errorCreateRoom" text=""
+                   style="-fx-text-fill: #ff0000; -fx-font-family: 'Consolas'; -fx-font-size: 12;"/>
+
+            <Label onMouseClicked="#backCreateRoom"
+                   text="&lt;&lt; BACK"
+                   style="
+                        -fx-border-color: #ffffff;
+                        -fx-border-width: 2;
+                        -fx-text-fill: #ffffff;
+                        -fx-font-family: 'Consolas';
+                        -fx-font-size: 16;
+                        -fx-padding: 10 20;
+                        -fx-cursor: hand;
+                        -fx-background-color: transparent;
+                   ">
+            </Label>
+        </VBox>
+    </center>
+
+</BorderPane>

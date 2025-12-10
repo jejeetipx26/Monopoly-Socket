@@ -1,0 +1,101 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.scene.layout.*?>
+<?import javafx.scene.control.*?>
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.effect.DropShadow?>
+<?import javafx.scene.text.*?>
+
+<BorderPane xmlns="http://javafx.com/javafx/8"
+            xmlns:fx="http://javafx.com/fxml/1"
+            fx:controller="client.controller.GamePlayController"
+            style="-fx-background-color: #0d0d0d;">
+
+    <center>
+        <StackPane>
+            <padding>
+                <Insets top="20" right="20" bottom="20" left="20"/>
+            </padding>
+            
+            <GridPane fx:id="boardGrid" alignment="CENTER" 
+                      style="-fx-background-color: #1c1c1c; -fx-border-color: #00ff41; -fx-border-width: 2;">
+                </GridPane>
+            
+            <VBox alignment="CENTER" mouseTransparent="true">
+                 <Label text="MONOPOLY" style="-fx-font-family: 'Consolas'; -fx-font-size: 40; -fx-text-fill: #ffffff; -fx-font-weight: bold;"/>
+            </VBox>
+            
+            <!-- Player Cards in Corners -->
+            <VBox fx:id="playerCard0" alignment="TOP_LEFT" spacing="5" 
+                  style="-fx-background-color: rgba(0, 255, 65, 0.2); -fx-border-color: #00ff41; -fx-border-width: 2; -fx-padding: 10; -fx-background-radius: 5; -fx-border-radius: 5;"
+                  maxWidth="180" maxHeight="100" visible="false">
+                <StackPane.alignment>TOP_LEFT</StackPane.alignment>
+                <StackPane.margin>
+                    <Insets top="10" left="10"/>
+                </StackPane.margin>
+            </VBox>
+            
+            <VBox fx:id="playerCard1" alignment="TOP_RIGHT" spacing="5"
+                  style="-fx-background-color: rgba(0, 136, 255, 0.2); -fx-border-color: #0088ff; -fx-border-width: 2; -fx-padding: 10; -fx-background-radius: 5; -fx-border-radius: 5;"
+                  maxWidth="180" maxHeight="100" visible="false">
+                <StackPane.alignment>TOP_RIGHT</StackPane.alignment>
+                <StackPane.margin>
+                    <Insets top="10" right="10"/>
+                </StackPane.margin>
+            </VBox>
+            
+            <VBox fx:id="playerCard2" alignment="BOTTOM_LEFT" spacing="5"
+                  style="-fx-background-color: rgba(255, 68, 68, 0.2); -fx-border-color: #ff4444; -fx-border-width: 2; -fx-padding: 10; -fx-background-radius: 5; -fx-border-radius: 5;"
+                  maxWidth="180" maxHeight="100" visible="false">
+                <StackPane.alignment>BOTTOM_LEFT</StackPane.alignment>
+                <StackPane.margin>
+                    <Insets bottom="10" left="10"/>
+                </StackPane.margin>
+            </VBox>
+            
+            <VBox fx:id="playerCard3" alignment="BOTTOM_RIGHT" spacing="5"
+                  style="-fx-background-color: rgba(255, 255, 0, 0.2); -fx-border-color: #ffff00; -fx-border-width: 2; -fx-padding: 10; -fx-background-radius: 5; -fx-border-radius: 5;"
+                  maxWidth="180" maxHeight="100" visible="false">
+                <StackPane.alignment>BOTTOM_RIGHT</StackPane.alignment>
+                <StackPane.margin>
+                    <Insets bottom="10" right="10"/>
+                </StackPane.margin>
+            </VBox>
+        </StackPane>
+    </center>
+
+    <right>
+        <VBox spacing="20" alignment="TOP_CENTER" prefWidth="250" style="-fx-background-color: #151515; -fx-border-color: #333333; -fx-border-width: 0 0 0 1;">
+            <padding>
+                <Insets top="30" right="20" bottom="20" left="20"/>
+            </padding>
+
+            <Label text="GAME LOG" style="-fx-text-fill: #00ff41; -fx-font-family: 'Consolas'; -fx-font-weight: bold;"/>
+            
+            <TextArea fx:id="gameLog" editable="false" prefHeight="200" wrapText="true"
+                      style="-fx-control-inner-background: #000000; -fx-font-family: 'Consolas'; -fx-text-fill: #ffffff;"/>
+            
+            <Separator style="-fx-background-color: #333333;"/>
+
+
+
+            <Button text="[ ROLL DICE ]" fx:id="rollButton"
+                    style="-fx-background-color: #00ff41; -fx-text-fill: #000000; -fx-font-family: 'Consolas'; -fx-font-weight: bold; -fx-font-size: 16; -fx-cursor: hand; -fx-pref-width: 200;"/>
+
+            <Button text="[ BUY ]" fx:id="buyButton"
+                    style="-fx-background-color: #555555; -fx-text-fill: #aaaaaa; -fx-font-family: 'Consolas'; -fx-font-size: 14; -fx-alignment: center; -fx-cursor: hand; -fx-pref-width: 200;"/>
+
+            <Button text="[ PAY RENT ]" fx:id="payButton"
+                    style="-fx-background-color: #555555; -fx-text-fill: #aaaaaa; -fx-font-family: 'Consolas'; -fx-font-size: 14; -fx-alignment: center; -fx-cursor: hand; -fx-pref-width: 200;"/>
+                            
+            <Button text="[ NEXT ]" fx:id="nextButton"
+                    style="-fx-background-color: #caeb23ff; -fx-text-fill: #000000; -fx-font-family: 'Consolas'; -fx-font-weight: bold; -fx-font-size: 16; -fx-cursor: hand; -fx-pref-width: 200;"/>
+
+            <Label fx:id="diceResultLabel" text="RESULT: -" style="-fx-text-fill: #ffffff; -fx-font-family: 'Consolas'; -fx-font-size: 14;"/>
+            
+             <Button text="LEAVE GAME" onAction="#handleLeave"
+                    style="-fx-background-color: transparent; -fx-text-fill: #ff4444; -fx-border-color: #ff4444; -fx-font-family: 'Consolas'; -fx-cursor: hand;"/>
+        </VBox>
+    </right>
+
+</BorderPane>

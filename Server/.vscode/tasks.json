@@ -1,0 +1,52 @@
+{
+  "version": "2.0.0",
+  "tasks": [
+    {
+      "label": "Compile Java",
+      "type": "shell",
+      "command": "javac",
+      "args": [
+        "-cp",
+        "lib/javafx-sdk-21.0.9/lib/*",
+        "-d",
+        "out",
+        "model/*.java"
+      ],
+      "group": {
+        "kind": "build",
+        "isDefault": true
+      },
+      "problemMatcher": []
+    },
+    {
+      "label": "Run Game (GUI)",
+      "type": "shell",
+      "command": "java",
+      "args": [
+        "-cp",
+        "lib/javafx-sdk-21.0.9/lib/*;out",
+        "--module-path",
+        "lib/javafx-sdk-21.0.9/lib",
+        "--add-modules",
+        "javafx.controls,javafx.fxml",
+        "model.Main"
+      ],
+      "dependsOn": ["Compile Java"],
+      "group": {
+        "kind": "test",
+        "isDefault": true
+      },
+      "problemMatcher": []
+    },
+    {
+      "label": "Clean Build",
+      "type": "shell",
+      "command": "Remove-Item",
+      "args": ["-Recurse", "-Force", "out"],
+      "windows": {
+        "command": "powershell"
+      },
+      "problemMatcher": []
+    }
+  ]
+}
